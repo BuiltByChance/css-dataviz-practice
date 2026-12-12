@@ -1,0 +1,4 @@
+body{font:18px/1.6 system-ui;color:#153144;max-width:36rem;margin:2rem auto;padding:0 1rem}
+button{font:inherit;margin-left:1rem}
+.track{background:#e4ecee;height:1.2rem}
+.track>div{background:#00695c;height:100%;transform-origin:left center}

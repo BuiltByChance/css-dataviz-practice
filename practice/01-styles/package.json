@@ -1,0 +1,13 @@
+{
+  "name": "study-06-01-styles",
+  "private": true,
+  "scripts": {
+    "sass": "sass --no-source-map stock.scss sass.css",
+    "less": "lessc stock.less less.css",
+    "build": "npm run sass && npm run less"
+  },
+  "devDependencies": {
+    "less": "4.9.1",
+    "sass": "1.109.0"
+  }
+}

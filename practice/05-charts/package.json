@@ -1,0 +1,16 @@
+{
+  "name": "study-06-05-charts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8365",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8365"
+  },
+  "devDependencies": {
+    "chart.js": "4.6.3",
+    "d3": "7.9.2",
+    "echarts": "6.1.0",
+    "vite": "7.3.8"
+  }
+}

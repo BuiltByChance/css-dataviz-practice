@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周销量对照</title>
+<style>
+body{font:16px/1.6 system-ui;max-width:42rem;margin:auto;padding:1rem;color:#153144}
+button{font:inherit}svg{width:100%}.chart{position:relative;height:180px}
+table{border-collapse:collapse;width:100%}th,td{padding:.25rem 1rem;border-bottom:1px solid #aabac0;text-align:left}
+</style>
+<h1>周销量</h1>
+<button id="switch">切换周次</button>
+<table><caption></caption><thead><tr><th>类别</th><th>售出本数</th></tr></thead><tbody></tbody></table>
+<h2>D3</h2><svg viewBox="0 0 400 108" aria-label="销量"></svg>
+<h2>Chart.js</h2><div class="chart"><canvas id="canvas"></canvas></div>
+<h2>ECharts</h2><div class="chart" id="ec"></div>
+<script type="module" src="/main.js"></script></html>

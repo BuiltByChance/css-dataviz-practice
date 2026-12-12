@@ -1,0 +1,7 @@
+@use "theme" as t;
+.from-sass {
+  .badge {
+    @include t.tag(t.$accent);
+    &:focus-visible { outline: 3px solid #ba5a00; }
+  }
+}

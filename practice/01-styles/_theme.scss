@@ -1,0 +1,7 @@
+$accent: #075e56;
+@mixin tag($ink) {
+  background: $ink;
+  color: white;
+  padding: .4rem 1rem;
+  border-radius: .5rem;
+}

@@ -1,0 +1,13 @@
+@accent: #075e56;
+.tag(@ink){
+  background: @ink;
+  color: white;
+  padding: .4rem 1rem;
+  border-radius: .5rem;
+}
+.from-less {
+  .badge {
+    .tag(@accent);
+    &:focus-visible { outline:3px solid #ba5a00; }
+  }
+}
