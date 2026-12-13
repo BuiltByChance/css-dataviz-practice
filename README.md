@@ -4,9 +4,9 @@
 
 **准备**　Node.js 24、npm 和现代桌面浏览器。进入各章自己的目录安装依赖。前 3 章的编译文件在本地生成，后 2 章使用 Vite 启动。跨框架对照的目的是掌握选择依据，实际项目按需要选一套。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/css-dataviz-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/css-dataviz-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/css-dataviz-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/css-dataviz-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 项综合验收**
+**5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -15,6 +15,12 @@
 `npm install`，再执行 `npm run build`，打开 index.html。
 
 **通过条件**　两枚徽标背景一致，用 Tab 能看见焦点。
+
+## 改错挑战
+
+**[两周都卖了 24 本，图表却一直没变](practice/challenge/README.md)**　在原生 SVG 中正确处理重排、删除和空数据，固定两周的数值比例。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Chrome 离线运行。已验证初始实现触发失败，参考实现通过同一套 7 项检查。
 
 ## 把销量表做成可切换主题和时间段的图表页
 

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改错实验 · 两周都卖了 24 本，图表却一直没变</title>
+<style>
+ *{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;max-width:750px;margin:auto;padding:clamp(1rem,6vw,3rem);color:#183330;background:#f5f6f0}
+ h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.4;margin:10px 0}b{color:#09634e}
+ .box{border:1px solid #d0dad2;border-radius:16px;padding:1.2rem;background:white;margin:1.3rem 0}
+ button{font:inherit;cursor:pointer;border-radius:8px;color:#164741;background:#ecf6ef;padding:.4em .7em;border:1px solid #63877c;margin:.2em}
+ button[aria-pressed=true]{background:#12554c;color:white}
+ svg{display:block;max-width:100%;width:100%}li{margin:.55rem 0}ol{padding-left:1.5rem}
+ [data-ok="true"]{color:#086345}[data-ok="false"]{color:#9c3116}output{display:block;font-weight:700;margin-top:1rem}#demo{display:flex;flex-wrap:wrap;align-items:center}
+</style>
+<main>
+<b>WEB　/　改错实验</b>
+<h1>两周都卖了 24 本，图表却一直没变</h1>
+<p>点击运行，可以重复验证。修改 work.js 后请刷新页面。</p>
+<button type="button" id="run">运行我的实现</button><button type="button" id="ref">运行参考实现</button>
+<section class="box"><div id="demo"></div><p id="desc"></p><div id="steps"></div></section>
+<output aria-live="polite" id="score"></output>
+<ol id="result"></ol>
+</main>
+<script src="./work.js"></script>
+<script src="./answer.js"></script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const demo = el('demo'), steps = el('steps');
+function run(reference) {
+  el('ref').setAttribute('aria-pressed', String(reference));
+  el('run').setAttribute('aria-pressed', String(!reference));
+  let passed = 0, total = 0;
+  el('result').replaceChildren();
+  steps.replaceChildren();
+  demo.replaceChildren();
+  const solution = reference ? window.answer : window.work;
+  function check(name, condition, reason) {
+    total++;
+    const row = document.createElement('li');
+    row.dataset.ok = String(Boolean(condition));
+    row.textContent = (condition ? '通过　' : '失败　') + name + (condition ? '' : '。' + reason);
+    if (condition) passed++;
+    el('result').append(row);
+  }
+  function command(text, fn) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.onclick = fn;
+    steps.append(b);
+  }
+  try {
+
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 320 115');
+    svg.setAttribute('aria-label','销量条形图');
+    svg.style.fontSize='13px';
+    demo.append(svg);
+    const one=[{name:'手册',count:12},{name:'练习册',count:8},{name:'图集',count:4}];
+    const two=[{name:'手册',count:9},{name:'练习册',count:15}];
+    const show=rows=>solution(svg,rows);
+    const all=name=>[...svg.querySelectorAll(name)];
+    const labels=()=>all('text').map(t=>t.textContent.trim()).join(',');
+    const widths=()=>all('rect').map(t=>Number(t.getAttribute('width'))).join(',');
+    show(one);
+    check('第一周使用固定比例',widths()==='120,80,40','每本占 10 个坐标单位');
+    check('低值要有文字标记',labels()==='手册 12,练习册 8,图集 4 不足5','检查 4 和 5 的分界');
+    show(two);
+    check('相同总数也要更新',widths()==='150,90' && labels()==='练习册 15,手册 9','检查提前返回、退出项和排列');
+    check('保留输入顺序',two[0].name==='手册','在副本上排序');
+    show(two);
+    check('重复绘制结果不变',all('rect').length===2 && all('text').length===2,'检查残留节点');
+    show([]);
+    check('没有数据时清空图形',!all('rect').length&&!all('text').length,'空数组也要处理原有行');
+    show([{name:'新书',count:5}]);
+    check('5 属于正常值，条形画在 SVG 内',labels()==='新书 5' && widths()==='50' && all('rect')[0] instanceof SVGRectElement && Number(all('rect')[0].getAttribute('x'))===105,'检查文本、起点和命名空间');
+    svg.replaceChildren(); delete svg.dataset.total;
+    show(one);
+    el('desc').textContent='第一周和第二周都是 24 本，请检查条数和排序。';
+    command('第一周',()=>show(one));
+    command('第二周',()=>show(two));
+    command('清空',()=>show([]));
+
+  } catch (err) {
+    check('运行中断', false, err.message);
+  }
+  el('score').textContent = (reference ? '参考实现' : '我的实现') + '　' + passed + ' / ' + total + ' 项通过';
+  el('score').dataset.pass = String(total > 0 && total === passed);
+}
+el('run').onclick = () => run(false);
+el('ref').onclick = () => run(true);
+run(false);
+</script>
+</html>
