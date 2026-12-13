@@ -1,6 +1,6 @@
 # 样式、动效与数据可视化 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CSS 预处理器（Preprocessor）](01-styles/README.md#learn-f0401)**　预处理器在构建时把带变量、混入等扩展语法的源文件转换为 CSS，浏览器最终按普通 CSS 的层叠规则计算样式。
+**[CSS 预处理器（Preprocessor）](../learn/css-preprocessors.md)**　预处理器在构建时把带变量、混入等扩展语法的源文件转换为 CSS，浏览器最终按普通 CSS 的层叠规则计算样式。
 
 在源文件中定义统一间距，多处引用后编译，可以在输出文件里找到展开的具体长度值。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Sass](01-styles/README.md#learn-f0402)**　Sass 扩展了 CSS 的组织与复用能力，常见的 SCSS 语法使用花括号。`@mixin` 可声明一组带参数的样式，`@include` 在使用处展开。
+**[Sass](../learn/sass.md)**　Sass 扩展了 CSS 的组织与复用能力，常见的 SCSS 语法使用花括号。`@mixin` 可声明一组带参数的样式，`@include` 在使用处展开。
 
 把圆角和内边距写进按钮混入，卡片和工具栏各传入一个尺寸，编译后得到两套具体声明。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Less](01-styles/README.md#learn-f0403)**　Less 用 `@` 声明变量，支持嵌套规则、参数化混入和条件判断。编译时可用统一参数生成样式变体。
+**[Less](../learn/less.md)**　Less 用 `@` 声明变量，支持嵌套规则、参数化混入和条件判断。编译时可用统一参数生成样式变体。
 
 定义 `@gap: 8px;`，列表采用 `gap: @gap`，面板采用 `padding: (@gap * 2)`，输出间距分别为 8 和 16 像素。
 
@@ -64,7 +64,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CSS 模块化（样式作用域）](02-scope/README.md#learn-f0404)**　样式模块化明确一段样式归哪个组件、哪些规则可以跨组件共享。常见做法有局部类名、组件封装以及单独维护主题变量。
+**[CSS 模块化（样式作用域）](../learn/css-scope.md)**　样式模块化明确一段样式归哪个组件、哪些规则可以跨组件共享。常见做法有局部类名、组件封装以及单独维护主题变量。
 
 商品卡和弹窗都需要标题，分别维护自己的标题类，文字颜色则共同读取一项主题设置。
 
@@ -79,7 +79,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CSS Modules](02-scope/README.md#learn-f0405)**　CSS Modules 默认把类名等标识限定在局部作用域。构建工具处理样式文件并导出局部名字与最终类名的映射。
+**[CSS Modules](../learn/css-modules.md)**　CSS Modules 默认把类名等标识限定在局部作用域。构建工具处理样式文件并导出局部名字与最终类名的映射。
 
 在 Vite 中用 `import styles from './Card.module.css'`，把 `styles.title` 绑定到标题，浏览器会看到转换后的类名。
 
@@ -94,7 +94,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CSS-in-JS](02-scope/README.md#learn-f0406)**　CSS-in-JS 是用 JavaScript 描述和组织样式的一类方案。部分实现根据组件属性在运行时生成规则，另一些支持构建期提取。
+**[CSS-in-JS](../learn/css-in-js.md)**　CSS-in-JS 是用 JavaScript 描述和组织样式的一类方案。部分实现根据组件属性在运行时生成规则，另一些支持构建期提取。
 
 用 styled-components 声明按钮，根据传入的 `$primary` 决定背景色。使用者传递语义属性即可切换外观。
 
@@ -113,7 +113,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[CSS 框架（CSS Framework）](03-css/README.md#learn-f0407)**　CSS 框架提供可复用的布局、断点、工具类或组件样式。使用前先看它要求的 HTML 结构，再判断哪些行为还需额外实现。
+**[CSS 框架（CSS Framework）](../learn/css-frameworks.md)**　CSS 框架提供可复用的布局、断点、工具类或组件样式。使用前先看它要求的 HTML 结构，再判断哪些行为还需额外实现。
 
 用响应式栅格让卡片在窄屏占整行，在中等屏幕占一半宽度，验证切换断点时是否正确换行。
 
@@ -128,7 +128,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Bootstrap](03-css/README.md#learn-f0408)**　Bootstrap 提供响应式布局、组件样式和配套 JavaScript 插件。以第 5 版为例，折叠组件用数据属性关联触发按钮与目标区域。
+**[Bootstrap](../learn/bootstrap.md)**　Bootstrap 提供响应式布局、组件样式和配套 JavaScript 插件。以第 5 版为例，折叠组件用数据属性关联触发按钮与目标区域。
 
 按钮带 `data-bs-toggle="collapse"`，并用 `data-bs-target="#filters"` 指向筛选区，加载插件后可切换显隐。
 
@@ -143,7 +143,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Tailwind CSS](03-css/README.md#learn-f0409)**　Tailwind CSS 用细粒度工具类组合样式。构建过程扫描指定源文件中的候选类名，为识别到的有效类生成 CSS。
+**[Tailwind CSS](../learn/tailwind.md)**　Tailwind CSS 用细粒度工具类组合样式。构建过程扫描指定源文件中的候选类名，为识别到的有效类生成 CSS。
 
 把状态映射为完整的 `bg-red-500` 和 `bg-green-500`，扫描器就能在源码中发现两者。
 
@@ -158,7 +158,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Bulma](03-css/README.md#learn-f0410)**　Bulma 提供布局和组件的 CSS 规则。响应式导航将菜单的显示状态交给类名控制，应用需要自行处理点击行为。
+**[Bulma](../learn/bulma.md)**　Bulma 提供布局和组件的 CSS 规则。响应式导航将菜单的显示状态交给类名控制，应用需要自行处理点击行为。
 
 移动端点击菜单按钮时，同时切换按钮和菜单区域的 `is-active` 类，并同步按钮的 `aria-expanded`。
 
@@ -177,7 +177,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[前端动画（Web Animation）](04-motion/README.md#learn-f0501)**　动画在一段时间内改变元素的可表现属性，用时长、缓动和起止状态表达变化。应避免每一帧都触发昂贵的布局与绘制。
+**[前端动画（Web Animation）](../learn/web-animation.md)**　动画在一段时间内改变元素的可表现属性，用时长、缓动和起止状态表达变化。应避免每一帧都触发昂贵的布局与绘制。
 
 做卡片入场时，优先尝试 `transform` 与 `opacity`，在浏览器性能面板观察是否仍频繁布局或掉帧。
 
@@ -192,7 +192,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[GSAP](04-motion/README.md#learn-f0502)**　GSAP 的时间线把多段补间动画放到同一个时间轴上，可以控制先后、重叠和标签，并对整段序列进行暂停、倒放或跳转。
+**[GSAP](../learn/gsap.md)**　GSAP 的时间线把多段补间动画放到同一个时间轴上，可以控制先后、重叠和标签，并对整段序列进行暂停、倒放或跳转。
 
 让侧栏先滑入 0.4 秒，再用位置参数 `'-=0.1'` 让文字在侧栏动画结束前 0.1 秒开始淡入。
 
@@ -207,7 +207,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Framer Motion（现称 Motion for React）](04-motion/README.md#learn-f0503)**　Motion for React 为组件声明进场、更新和离场动画。`AnimatePresence` 根据子元素的移除保留离场节点，直到 `exit` 动画完成。
+**[Framer Motion（现称 Motion for React）](../learn/motion-react.md)**　Motion for React 为组件声明进场、更新和离场动画。`AnimatePresence` 根据子元素的移除保留离场节点，直到 `exit` 动画完成。
 
 删除一条通知时，给通知组件使用稳定的消息编号作为 `key`，使原通知淡出后再真正移出页面。
 
@@ -222,7 +222,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Anime.js](04-motion/README.md#learn-f0504)**　Anime.js 可以为一组目标分配不同的动画参数。`stagger()` 按目标顺序或空间关系计算错开的数值，适合逐项出现等效果。
+**[Anime.js](../learn/animejs.md)**　Anime.js 可以为一组目标分配不同的动画参数。`stagger()` 按目标顺序或空间关系计算错开的数值，适合逐项出现等效果。
 
 给五张卡片配置 `delay: stagger(80)`，从零开始每张多等 80 毫秒，第五张在 320 毫秒时开始。
 
@@ -241,7 +241,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[前端图表库（Charting Libraries）](05-charts/README.md#learn-f0505)**　图表库把数据映射为长度、位置、颜色等图形属性，并处理坐标轴和交互。先确定读者要比较什么，再选图形和展示方式。
+**[前端图表库（Charting Libraries）](../learn/chart-libraries.md)**　图表库把数据映射为长度、位置、颜色等图形属性，并处理坐标轴和交互。先确定读者要比较什么，再选图形和展示方式。
 
 比较三家门店的单量可用共用零基线的条形图，查看每天变化可用按日期排列的折线图。
 
@@ -256,7 +256,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[D3.js（D3）](05-charts/README.md#learn-f0506)**　D3 提供选择、数据绑定和比例尺等基础工具。数据连接按键匹配数据与元素，可分别处理新增、更新和移除。
+**[D3.js（D3）](../learn/d3.md)**　D3 提供选择、数据绑定和比例尺等基础工具。数据连接按键匹配数据与元素，可分别处理新增、更新和移除。
 
 将 `selection.data(rows, d => d.id).join('rect')` 用于条形图，门店顺序变化后，原条形仍能对应同一个编号。
 
@@ -271,7 +271,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Chart.js](05-charts/README.md#learn-f0507)**　Chart.js 根据图表类型、标签、数据集和配置在 Canvas 上绘图，适合常见的折线、柱状等统计图。
+**[Chart.js](../learn/chartjs.md)**　Chart.js 根据图表类型、标签、数据集和配置在 Canvas 上绘图，适合常见的折线、柱状等统计图。
 
 给折线图的标签追加日期，给对应数据集追加当天销量，再调用 `chart.update()`，折线便可延伸到新日期。
 
@@ -286,7 +286,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[ECharts（Apache ECharts）](05-charts/README.md#learn-f0508)**　Apache ECharts 通过选项对象描述坐标轴、系列和交互。用 `setOption` 更新同一图表实例时，可以合并配置并表现数据变化。
+**[ECharts（Apache ECharts）](../learn/echarts.md)**　Apache ECharts 通过选项对象描述坐标轴、系列和交互。用 `setOption` 更新同一图表实例时，可以合并配置并表现数据变化。
 
 首次加载时先设置销量系列的名称，取回数据后按同一系列名称传入新值，图表会更新对应的柱形。
 

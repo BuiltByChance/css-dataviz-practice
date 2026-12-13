@@ -1,6 +1,6 @@
 # 04　一次数据变更，三种动效实现
 
-[← 上一章](../03-css/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-charts/README.md)
+[← 上一章](../03-css/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-charts/README.md)
 
 **验收目标**　在同一段时间内把完成率从 20% 变到 80%，掌握比例、时长、目标元素与重入处理。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-f0501"></a>
+
+**先读懂这一步**　[前端动画](../../learn/web-animation.md)
 
 <details>
 <summary>先修回顾与原始资料 · 前端动画</summary>
@@ -78,6 +80,8 @@ createRoot(document.querySelector('#app')).render(<App/>);
 ## 分别实现
 
 <a id="learn-f0502"></a><a id="learn-f0503"></a><a id="learn-f0504"></a>
+
+**先读懂这一步**　[GSAP](../../learn/gsap.md)　·　[Framer Motion](../../learn/motion-react.md)　·　[Anime.js](../../learn/animejs.md)
 
 <details>
 <summary>先修回顾与原始资料 · GSAP / Framer Motion / Anime.js</summary>
@@ -188,4 +192,4 @@ createRoot(document.querySelector('#app')).render(<App/>);
 
 ---
 
-[← 上一章](../03-css/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-charts/README.md)
+[← 上一章](../03-css/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-charts/README.md)

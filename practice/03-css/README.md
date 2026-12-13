@@ -1,6 +1,6 @@
 # 03　三种 CSS 框架完成同一张响应式周报
 
-[← 上一章](../02-scope/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-motion/README.md)
+[← 上一章](../02-scope/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-motion/README.md)
 
 **验收目标**　给同一份销量数据配置窄屏单列、宽屏双列，解释断点、列宽、间距和产物生成方式。
 
@@ -19,6 +19,8 @@
 
 <a id="learn-f0407"></a>
 
+**先读懂这一步**　[CSS 框架](../../learn/css-frameworks.md)
+
 <details>
 <summary>先修回顾与原始资料 · CSS 框架</summary>
 
@@ -33,6 +35,8 @@ Node.js 24，在本目录运行 `npm install`、`npm run build`。用浏览器�
 ## Bootstrap 先定网格占比
 
 <a id="learn-f0408"></a>
+
+**先读懂这一步**　[Bootstrap](../../learn/bootstrap.md)
 
 <details>
 <summary>先修回顾与原始资料 · Bootstrap</summary>
@@ -64,6 +68,8 @@ container 提供内容宽度与边距，row 组织栅格，列在默认 12 份�
 ## Tailwind CSS 先找出需要生成的规则
 
 <a id="learn-f0409"></a>
+
+**先读懂这一步**　[Tailwind CSS](../../learn/tailwind.md)
 
 <details>
 <summary>先修回顾与原始资料 · Tailwind CSS</summary>
@@ -101,6 +107,8 @@ container 提供内容宽度与边距，row 组织栅格，列在默认 12 份�
 ## Bulma 用列组件与修饰类
 
 <a id="learn-f0410"></a>
+
+**先读懂这一步**　[Bulma](../../learn/bulma.md)
 
 <details>
 <summary>先修回顾与原始资料 · Bulma</summary>
@@ -210,4 +218,4 @@ Tailwind 的主题色从运行时变量拼接后消失了。给三个状态建�
 
 ---
 
-[← 上一章](../02-scope/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-motion/README.md)
+[← 上一章](../02-scope/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-motion/README.md)

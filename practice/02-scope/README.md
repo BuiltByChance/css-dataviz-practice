@@ -1,6 +1,6 @@
 # 02　两个组件都叫 label，怎样避免互相覆盖
 
-[← 上一章](../01-styles/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-css/README.md)
+[← 上一章](../01-styles/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-css/README.md)
 
 **验收目标**　观察局部类名映射和根据属性生成的规则，区分打包阶段与运行阶段的工作。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-f0404"></a><a id="learn-f0405"></a><a id="learn-f0406"></a>
+
+**先读懂这一步**　[CSS 模块化](../../learn/css-scope.md)　·　[CSS Modules](../../learn/css-modules.md)　·　[CSS-in-JS](../../learn/css-in-js.md)
 
 <details>
 <summary>先修回顾与原始资料 · CSS 模块化 / CSS Modules / CSS-in-JS</summary>
@@ -150,4 +152,4 @@ Tag 是组件。传入 $empty 时，模板函数根据布尔值选择背景色�
 
 ---
 
-[← 上一章](../01-styles/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-css/README.md)
+[← 上一章](../01-styles/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-css/README.md)

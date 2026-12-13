@@ -1,6 +1,6 @@
 # 01　用 Sass 和 Less 编译同一枚库存标记
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-scope/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-scope/README.md)
 
 **验收目标**　独立编译两种样式源文件，在开发者工具里从最终选择器追到变量和混入规则。
 
@@ -19,6 +19,8 @@
 
 <a id="learn-f0401"></a>
 
+**先读懂这一步**　[CSS 预处理器](../../learn/css-preprocessors.md)
+
 <details>
 <summary>先修回顾与原始资料 · CSS 预处理器</summary>
 
@@ -33,6 +35,8 @@
 ## Sass 的模块与混入
 
 <a id="learn-f0402"></a>
+
+**先读懂这一步**　[Sass](../../learn/sass.md)
 
 <details>
 <summary>先修回顾与原始资料 · Sass</summary>
@@ -73,6 +77,8 @@ $accent: #075e56;
 ## Less 的变量与参数化规则
 
 <a id="learn-f0403"></a>
+
+**先读懂这一步**　[Less](../../learn/less.md)
 
 <details>
 <summary>先修回顾与原始资料 · Less</summary>
@@ -167,4 +173,4 @@ $accent: #075e56;
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-scope/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-scope/README.md)

@@ -1,5 +1,9 @@
 # 样式、动效与数据可视化实战笔记
 
+先给一张普通卡片改色，再把三个数放到同一把刻度尺上。对比样式、动画与图表工具分别替你完成了什么。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　CSS 预处理器在浏览器打开页面之前做了什么](learn/css-preprocessors.md)　·　[全部 18 篇讲解](learn/README.md)
+
 从两枚颜色一致的库存标记开始，逐步完成能在手机与桌面切换布局的销售周报。最后用相同的数值验证不同动效和图表，检查它们是否忠实表达业务变化。
 
 **准备**　Node.js 24、npm 和现代桌面浏览器。进入各章自己的目录安装依赖。前 3 章的编译文件在本地生成，后 2 章使用 Vite 启动。跨框架对照的目的是掌握选择依据，实际项目按需要选一套。
@@ -7,6 +11,30 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/css-dataviz-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/css-dataviz-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **5 章 · 18 个条目 · 18 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　用 Sass 和 Less 编译同一枚库存标记**
+
+[CSS 预处理器](learn/css-preprocessors.md)　·　[Sass](learn/sass.md)　·　[Less](learn/less.md)
+
+**02　两个组件都叫 label，怎样避免互相覆盖**
+
+[CSS 模块化](learn/css-scope.md)　·　[CSS Modules](learn/css-modules.md)　·　[CSS-in-JS](learn/css-in-js.md)
+
+**03　三种 CSS 框架完成同一张响应式周报**
+
+[CSS 框架](learn/css-frameworks.md)　·　[Bootstrap](learn/bootstrap.md)　·　[Tailwind CSS](learn/tailwind.md)　·　[Bulma](learn/bulma.md)
+
+**04　一次数据变更，三种动效实现**
+
+[前端动画](learn/web-animation.md)　·　[GSAP](learn/gsap.md)　·　[Framer Motion](learn/motion-react.md)　·　[Anime.js](learn/animejs.md)
+
+**05　同一张销量表，分别用 D3、Chart.js 和 ECharts 更新**
+
+[前端图表库](learn/chart-libraries.md)　·　[D3.js](learn/d3.md)　·　[Chart.js](learn/chartjs.md)　·　[ECharts](learn/echarts.md)
 
 ## 第一次动手
 

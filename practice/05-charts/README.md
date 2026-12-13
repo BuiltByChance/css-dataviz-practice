@@ -1,6 +1,6 @@
 # 05　同一张销量表，分别用 D3、Chart.js 和 ECharts 更新
 
-[← 上一章](../04-motion/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-motion/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
 
 **验收目标**　从原始数值生成三张可更新的图，切换周次后消除旧项，并让同一数值跨图、跨周保持可比。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-f0505"></a>
+
+**先读懂这一步**　[前端图表库](../../learn/chart-libraries.md)
 
 <details>
 <summary>先修回顾与原始资料 · 前端图表库</summary>
@@ -93,6 +95,8 @@ export function dispose(){
 
 <a id="learn-f0506"></a>
 
+**先读懂这一步**　[D3.js](../../learn/d3.md)
+
 <details>
 <summary>先修回顾与原始资料 · D3.js</summary>
 
@@ -110,6 +114,8 @@ export function dispose(){
 
 <a id="learn-f0507"></a>
 
+**先读懂这一步**　[Chart.js](../../learn/chartjs.md)
+
 <details>
 <summary>先修回顾与原始资料 · Chart.js</summary>
 
@@ -124,6 +130,8 @@ Canvas 使用位图绘制。`chart.js/auto` 先注册常用控制器，横向条
 ## ECharts 依靠配置和稳定序列
 
 <a id="learn-f0508"></a>
+
+**先读懂这一步**　[ECharts](../../learn/echarts.md)
 
 <details>
 <summary>先修回顾与原始资料 · ECharts</summary>
@@ -215,4 +223,4 @@ Canvas 使用位图绘制。`chart.js/auto` 先注册常用控制器，横向条
 
 ---
 
-[← 上一章](../04-motion/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
+[← 上一章](../04-motion/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)
