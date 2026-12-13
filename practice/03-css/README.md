@@ -6,6 +6,17 @@
 
 **实测**　Bootstrap 5、Tailwind CSS 4 与 Bulma 1，逐页检查 360 与 1024 像素布局
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [bootstrap.html](bootstrap.html)
+- [bulma.html](bulma.html)
+- [input.css](input.css)
+- [package.json](package.json)
+- [tailwind.html](tailwind.html)
+
+</details>
+
 <a id="learn-f0407"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **CSS 框架（CSS Framework）**　CSS 框架提供可复用的布局、断点、工具类或组件样式。使用前先看它要求的 HTML 结构，再判断哪些行为还需额外实现。
 
-[getbootstrap.com](https://getbootstrap.com/docs/5.3/layout/grid/)
+[getbootstrap.com](https://getbootstrap.com/docs/5.3/layout/grid/)　·　[独立练习](#try-f0407)
 
 </details>
 
@@ -28,7 +39,7 @@ Node.js 24，在本目录运行 `npm install`、`npm run build`。用浏览器�
 
 **Bootstrap**　Bootstrap 提供响应式布局、组件样式和配套 JavaScript 插件。以第 5 版为例，折叠组件用数据属性关联触发按钮与目标区域。
 
-[getbootstrap.com](https://getbootstrap.com/docs/5.3/components/collapse/)
+[getbootstrap.com](https://getbootstrap.com/docs/5.3/components/collapse/)　·　[独立练习](#try-f0408)
 
 </details>
 
@@ -48,7 +59,7 @@ Node.js 24，在本目录运行 `npm install`、`npm run build`。用浏览器�
 </main></html>
 ```
 
-container 提供内容宽度与边距，row 组织栅格，列在默认 12 份中占满 12 份，达到 md 后改占 6 份。g-3 在行上控制间隙。卡片使用 card 与 card-body 的现成规则。这里是纯布局，不需要额外 JS；若加入折叠、下拉等交互，要按组件文档引入对应行为并验证键盘支持。
+container 提供内容宽度与边距，row 组织栅格，列在默认 12 份中占满 12 份，达到 md 后改占 6 份。g-3 在行上控制间隙。卡片使用 card 与 card-body 的现成规则。这里是纯布局，不需要额外 JS。若加入折叠、下拉等交互，要按组件文档引入对应行为并验证键盘支持。
 
 ## Tailwind CSS 先找出需要生成的规则
 
@@ -59,7 +70,7 @@ container 提供内容宽度与边距，row 组织栅格，列在默认 12 份�
 
 **Tailwind CSS**　Tailwind CSS 用细粒度工具类组合样式。构建过程扫描指定源文件中的候选类名，为识别到的有效类生成 CSS。
 
-[tailwindcss.com](https://tailwindcss.com/docs/detecting-classes-in-source-files)
+[tailwindcss.com](https://tailwindcss.com/docs/detecting-classes-in-source-files)　·　[独立练习](#try-f0409)
 
 </details>
 
@@ -96,7 +107,7 @@ container 提供内容宽度与边距，row 组织栅格，列在默认 12 份�
 
 **Bulma**　Bulma 提供布局和组件的 CSS 规则。响应式导航将菜单的显示状态交给类名控制，应用需要自行处理点击行为。
 
-[bulma.io](https://bulma.io/documentation/components/navbar/)
+[bulma.io](https://bulma.io/documentation/components/navbar/)　·　[独立练习](#try-f0410)
 
 </details>
 
@@ -132,6 +143,70 @@ Bootstrap 把三个列改为 `col-12 col-md-4`。Tailwind 把 md 规则改为 `m
 </details>
 
 [Bootstrap Grid](https://getbootstrap.com/docs/5.3/layout/grid/) · [Tailwind CLI](https://tailwindcss.com/docs/installation/tailwind-cli) · [类名检测](https://tailwindcss.com/docs/detecting-classes-in-source-files) · [Bulma Columns](https://bulma.io/documentation/columns/basics/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0407"></a>
+
+### CSS 框架（CSS Framework）
+
+用三套框架实现窄屏纵排、宽屏三列。在 760px 附近有差异就一定是错吗？
+
+<details>
+<summary>核对做法与结果</summary>
+
+分别找到生效的媒体查询与容器尺寸。不同框架的断点定义可能不同。用同一组指定验收宽度检查第一行有几个元素，再按业务需要统一切换阈值。
+
+[回看讲解](#learn-f0407)
+
+</details>
+
+<a id="try-f0408"></a>
+
+### Bootstrap
+
+把 Bootstrap 卡片在中等宽度以上改成一行三张，小屏一行一张。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在 container、row 内给每个列容器配 `col-12 col-md-4`。核对 12 栏中每项占 4 栏，并检查 gutter 没让父容器横向溢出。
+
+[回看讲解](#learn-f0408)
+
+</details>
+
+<a id="try-f0409"></a>
+
+### Tailwind CSS
+
+Tailwind 的主题色从运行时变量拼接后消失了。给三个状态建立可构建的颜色表。
+
+<details>
+<summary>核对做法与结果</summary>
+
+把完整 utility 类名静态写进受扫描的源文件，按状态选择，再运行构建。检查生成 CSS 包含需要的选择器，确认 HTML 引用的是新产物。
+
+[回看讲解](#learn-f0409)
+
+</details>
+
+<a id="try-f0410"></a>
+
+### Bulma
+
+让 Bulma 宽屏每张占三分之一，手机上保持纵排。再观察加上 is-mobile 后的变化。
+
+<details>
+<summary>核对做法与结果</summary>
+
+以 columns 作为父级，子项使用 column is-one-third。比较修改前后同一窄视口的元素 top 和宽度。is-mobile 会让列布局在小屏继续生效。
+
+[回看讲解](#learn-f0410)
+
+</details>
 
 ---
 

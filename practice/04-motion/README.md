@@ -6,6 +6,16 @@
 
 **实测**　GSAP 3、Motion for React 12、Anime.js 4。Chrome 检查终点、快速切换和减少动态效果偏好
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [index.html](index.html)
+- [main.jsx](main.jsx)
+- [package.json](package.json)
+- [style.css](style.css)
+
+</details>
+
 <a id="learn-f0501"></a>
 
 <details>
@@ -13,7 +23,7 @@
 
 **前端动画（Web Animation）**　动画在一段时间内改变元素的可表现属性，用时长、缓动和起止状态表达变化。应避免每一帧都触发昂贵的布局与绘制。
 
-[web.dev](https://web.dev/articles/animations-guide)
+[web.dev](https://web.dev/articles/animations-guide)　·　[独立练习](#try-f0501)
 
 </details>
 
@@ -74,15 +84,15 @@ createRoot(document.querySelector('#app')).render(<App/>);
 
 **GSAP**　GSAP 的时间线把多段补间动画放到同一个时间轴上，可以控制先后、重叠和标签，并对整段序列进行暂停、倒放或跳转。
 
-[gsap.com](https://gsap.com/docs/v3/GSAP/Timeline/)
+[gsap.com](https://gsap.com/docs/v3/GSAP/Timeline/)　·　[独立练习](#try-f0502)
 
 **Framer Motion（现称 Motion for React）**　Motion for React 为组件声明进场、更新和离场动画。`AnimatePresence` 根据子元素的移除保留离场节点，直到 `exit` 动画完成。
 
-[motion.dev](https://motion.dev/docs/react-animate-presence)
+[motion.dev](https://motion.dev/docs/react-animate-presence)　·　[独立练习](#try-f0503)
 
 **Anime.js**　Anime.js 可以为一组目标分配不同的动画参数。`stagger()` 按目标顺序或空间关系计算错开的数值，适合逐项出现等效果。
 
-[animejs.com](https://animejs.com/documentation/utilities/stagger/)
+[animejs.com](https://animejs.com/documentation/utilities/stagger/)　·　[独立练习](#try-f0504)
 
 </details>
 
@@ -92,7 +102,7 @@ createRoot(document.querySelector('#app')).render(<App/>);
 
 ## 验收与变式
 
-第一次稳定后和点击后各执行一次：
+页面稳定后先在控制台检查一次，点击后再执行一次相同的命令。
 
 ```js
 [...document.querySelectorAll('.track')].map(x =>
@@ -111,6 +121,70 @@ createRoot(document.querySelector('#app')).render(<App/>);
 </details>
 
 [GSAP 目标补间](https://gsap.com/docs/v3/GSAP/gsap.to%28%29/) · [Motion](https://motion.dev/docs/react-animation) · [减少动态效果](https://motion.dev/docs/react-use-reduced-motion) · [Anime.js](https://animejs.com/documentation/animation/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0501"></a>
+
+### 前端动画（Web Animation）
+
+把完成度输入换成 −10、30、120，保证动画长度与读屏文字一致。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先把数值限制在 0 到 100，再把比例交给 transform。固定左侧原点，文字用同一个受限值。开启减少动态效果时直接到终点，不能让数据只能靠动画理解。
+
+[回看讲解](#learn-f0501)
+
+</details>
+
+<a id="try-f0502"></a>
+
+### GSAP
+
+让 GSAP 动画尚未结束时连续切换三次。如何证明旧动画没有抢回最终状态？
+
+<details>
+<summary>核对做法与结果</summary>
+
+保存 gsap.to 的返回值，依赖变化或卸载时 kill。对比最后一次比例与实际条宽。duration 在这个 API 用秒，450 毫秒应写成 0.45。
+
+[回看讲解](#learn-f0502)
+
+</details>
+
+<a id="try-f0503"></a>
+
+### Framer Motion（现称 Motion for React）
+
+在原 Framer Motion 的 React 用法中为进度增加声明式动画。初次打开时不要从零播放。
+
+<details>
+<summary>核对做法与结果</summary>
+
+使用本例的 motion/react 导入，设置 initial=false，用 animate 指定 scaleX，用 transition 控制时长。状态改变后组件去往最新值，减少动态效果时改为零时长。
+
+[回看讲解](#learn-f0503)
+
+</details>
+
+<a id="try-f0504"></a>
+
+### Anime.js
+
+用 Anime.js 做同样的 450 毫秒过渡，让新值立即接管旧值。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按本章版本从 animejs 导入 animate，传真实 DOM、scaleX 和 duration 450。清理阶段暂停旧实例。比较另两条进度条的结束时间，注意秒与毫秒转换。
+
+[回看讲解](#learn-f0504)
+
+</details>
 
 ---
 

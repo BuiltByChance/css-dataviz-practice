@@ -6,6 +6,17 @@
 
 **实测**　Vite 7、React 19、styled-components 6，Chrome 校验切换前后的三种计算样式
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [index.html](index.html)
+- [main.jsx](main.jsx)
+- [package.json](package.json)
+- [Price.module.css](Price.module.css)
+- [Stock.module.css](Stock.module.css)
+
+</details>
+
 <a id="learn-f0404"></a><a id="learn-f0405"></a><a id="learn-f0406"></a>
 
 <details>
@@ -13,15 +24,15 @@
 
 **CSS 模块化（样式作用域）**　样式模块化明确一段样式归哪个组件、哪些规则可以跨组件共享。常见做法有局部类名、组件封装以及单独维护主题变量。
 
-[css-modules/css-modules](https://github.com/css-modules/css-modules)
+[css-modules/css-modules](https://github.com/css-modules/css-modules)　·　[独立练习](#try-f0404)
 
 **CSS Modules**　CSS Modules 默认把类名等标识限定在局部作用域。构建工具处理样式文件并导出局部名字与最终类名的映射。
 
-[vite.dev](https://vite.dev/guide/features.html#css-modules)
+[vite.dev](https://vite.dev/guide/features.html#css-modules)　·　[独立练习](#try-f0405)
 
 **CSS-in-JS**　CSS-in-JS 是用 JavaScript 描述和组织样式的一类方案。部分实现根据组件属性在运行时生成规则，另一些支持构建期提取。
 
-[styled-components.com](https://styled-components.com/docs/basics)
+[styled-components.com](https://styled-components.com/docs/basics)　·　[独立练习](#try-f0406)
 
 </details>
 
@@ -73,7 +84,7 @@ createRoot(document.querySelector('#app')).render(<App/>);
 
 Tag 是组件。传入 $empty 时，模板函数根据布尔值选择背景色。带 $ 的 transient prop 只服务于样式，检查最终 span 不应出现 $empty 属性。将 Tag 的声明放在组件函数外，避免每次渲染重新创建组件类型。这个实现依赖运行时样式注入，服务端渲染时还要考虑样式收集、首屏与水合。CSS-in-JS 是一类方案，不同库的生成时机并不相同。
 
-打开 Console，先执行 `[...document.querySelectorAll('p')].map(x=>[x.className,getComputedStyle(x).color])`。切换库存再执行。第一条颜色不变，第二条颜色变化；span 对照 backgroundColor。若两个 p 都没拿到类，检查文件名、导出对象和样式加载器，避免直接使用 `className="label"`。
+打开 Console，先执行 `[...document.querySelectorAll('p')].map(x=>[x.className,getComputedStyle(x).color])`。切换库存再执行。第一条颜色不变，第二条颜色变化。span 对照 backgroundColor。若两个 p 都没拿到类，检查文件名、导出对象和样式加载器，避免直接使用 `className="label"`。
 
 ## 独立任务
 
@@ -87,6 +98,55 @@ Tag 是组件。传入 $empty 时，模板函数根据布尔值选择背景色�
 </details>
 
 [Vite CSS Modules](https://vite.dev/guide/features.html#css-modules) · [styled-components](https://styled-components.com/docs/basics)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0404"></a>
+
+### CSS 模块化（样式作用域）
+
+让价格与库存都使用 label 这个类名，但颜色保持独立。再加入一个裸 p 选择器观察影响。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用两个不同的模块作用域或命名空间。类名局部化不保证标签选择器和继承属性也隔离。查开发者工具里最终命中哪条规则，必要时给标签规则加本地父类。
+
+[回看讲解](#learn-f0404)
+
+</details>
+
+<a id="try-f0405"></a>
+
+### CSS Modules
+
+调换两个 .module.css 的导入顺序，再把一个 className 临时换成字面量 label。
+
+<details>
+<summary>核对做法与结果</summary>
+
+检查 price.label 和 stock.label 实际映射。局部类的生成名各自不同，调换导入顺序不应改变映射所属组件。裸 label 不能匹配已改名的局部规则。
+
+[回看讲解](#learn-f0405)
+
+</details>
+
+<a id="try-f0406"></a>
+
+### CSS-in-JS
+
+把库存样式改成无货、仅余一件、充足三态。怎样避免为每个库存数都生成一种规则？
+
+<details>
+<summary>核对做法与结果</summary>
+
+先把数值归并成有限的语义状态，再映射样式。检查 0、1、2、999 的颜色与文字，后两项使用同一视觉规则。连续切换时观察样式数量和 DOM 属性。
+
+[回看讲解](#learn-f0406)
+
+</details>
 
 ---
 

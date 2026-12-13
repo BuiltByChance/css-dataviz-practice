@@ -6,6 +6,15 @@
 
 **实测**　D3 7、Chart.js 4、ECharts 6，验证三行变两行、类别排序和视口变化
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [index.html](index.html)
+- [main.js](main.js)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-f0505"></a>
 
 <details>
@@ -13,13 +22,13 @@
 
 **前端图表库（Charting Libraries）**　图表库把数据映射为长度、位置、颜色等图形属性，并处理坐标轴和交互。先确定读者要比较什么，再选图形和展示方式。
 
-[chartjs.org](https://www.chartjs.org/docs/latest/general/accessibility.html)
+[chartjs.org](https://www.chartjs.org/docs/latest/general/accessibility.html)　·　[独立练习](#try-f0505)
 
 </details>
 
 在本章运行 `npm install`、`npm run dev`，打开 `http://127.0.0.1:8365/`。表格保留精确数值，图形帮助比较大小。第一周手册 12、练习册 8、图集 4。点击后，练习册 15 排到前面，手册 9 排第二，图集不再出现。
 
-先确定这是不是同一量纲。每项都是售出本数，条形从零开始。示例固定 0 到 20，避免切换周次后改变横轴尺度而造成误读。若未来数据超过 20，应先检查范围并用各周共同上限，避免裁掉超出的部分。
+先确定数据是否属于同一量纲。每项都是售出本数，条形从零开始。示例固定 0 到 20，避免切换周次后改变横轴尺度而造成误读。若未来数据超过 20，应先检查范围并用各周共同上限，避免裁掉超出的部分。
 
 **[main.js](main.js)**
 
@@ -89,7 +98,7 @@ export function dispose(){
 
 **D3.js（D3）**　D3 提供选择、数据绑定和比例尺等基础工具。数据连接按键匹配数据与元素，可分别处理新增、更新和移除。
 
-[d3js.org](https://d3js.org/d3-selection/joining)
+[d3js.org](https://d3js.org/d3-selection/joining)　·　[独立练习](#try-f0506)
 
 </details>
 
@@ -106,7 +115,7 @@ export function dispose(){
 
 **Chart.js**　Chart.js 根据图表类型、标签、数据集和配置在 Canvas 上绘图，适合常见的折线、柱状等统计图。
 
-[chartjs.org](https://www.chartjs.org/docs/latest/developers/updates.html)
+[chartjs.org](https://www.chartjs.org/docs/latest/developers/updates.html)　·　[独立练习](#try-f0507)
 
 </details>
 
@@ -121,7 +130,7 @@ Canvas 使用位图绘制。`chart.js/auto` 先注册常用控制器，横向条
 
 **ECharts（Apache ECharts）**　Apache ECharts 通过选项对象描述坐标轴、系列和交互。用 `setOption` 更新同一图表实例时，可以合并配置并表现数据变化。
 
-[echarts.apache.org](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/)
+[echarts.apache.org](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/)　·　[独立练习](#try-f0508)
 
 </details>
 
@@ -139,6 +148,70 @@ Canvas 使用位图绘制。`chart.js/auto` 先注册常用控制器，横向条
 </details>
 
 [D3 数据连接](https://d3js.org/d3-selection/joining) · [线性比例尺](https://d3js.org/d3-scale/linear) · [Chart.js 更新](https://www.chartjs.org/docs/latest/developers/updates.html) · [ECharts 动态数据](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/) · [容器尺寸](https://echarts.apache.org/handbook/en/concepts/chart-size/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0505"></a>
+
+### 前端图表库（Charting Libraries）
+
+第二周少一类商品，第三周最大值达到 30。让三张图切换时都保持可比。
+
+<details>
+<summary>核对做法与结果</summary>
+
+先从全部周次决定共同量程，再同时更新名称、数值和数据表。移除不存在的类别，零值和缺失值分别定义。检查相同数值在不同周占相同比例。
+
+[回看讲解](#learn-f0505)
+
+</details>
+
+<a id="try-f0506"></a>
+
+### D3.js（D3）
+
+用 D3 把第一周三条柱切换成第二周两条，并重新排序。如何保留正确的数据与元素对应？
+
+<details>
+<summary>核对做法与结果</summary>
+
+以稳定商品标识做 data 连接，join 同时处理进入、更新和离开。同步更新 y、宽度与文本。在原量程中数值 12 的宽度应为 165，第二周不存在的图集节点应消失。
+
+[回看讲解](#learn-f0506)
+
+</details>
+
+<a id="try-f0507"></a>
+
+### Chart.js
+
+在一个 canvas 上来回切换两周数据十次，如何避免叠加图表实例？
+
+<details>
+<summary>核对做法与结果</summary>
+
+复用现有 Chart，替换 labels 与 datasets[0].data，调用 update('none')。检查标签数与数据数相同。页面卸载时调用 destroy，重建时不应出现画布占用错误。
+
+[回看讲解](#learn-f0507)
+
+</details>
+
+<a id="try-f0508"></a>
+
+### ECharts（Apache ECharts）
+
+让 ECharts 在父容器宽度变化时重画，并验证第二周不再显示图集。
+
+<details>
+<summary>核对做法与结果</summary>
+
+初始化前给容器可用尺寸，保持系列 id 稳定，同时更新类目和系列数据。ResizeObserver 通知时调用 resize。离开页面断开观察并 dispose，返回后不能重复响应。
+
+[回看讲解](#learn-f0508)
+
+</details>
 
 ---
 
