@@ -2,7 +2,9 @@
 
 先给一张普通卡片改色，再把三个数放到同一把刻度尺上。对比样式、动画与图表工具分别替你完成了什么。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　CSS 预处理器在浏览器打开页面之前做了什么](learn/css-preprocessors.md)　·　[全部 18 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　CSS 预处理器在浏览器打开页面之前做了什么](learn/css-preprocessors.md)　·　[全部 18 篇讲解](learn/README.md)
+
+**短路线**　[让两种徽标用同一条样式规则](learn/README.md)　看懂选择器和颜色，再用一个参数生成两份样式。检查浏览器实际读到的 CSS。
 
 从两枚颜色一致的库存标记开始，逐步完成能在手机与桌面切换布局的销售周报。最后用相同的数值验证不同动效和图表，检查它们是否忠实表达业务变化。
 

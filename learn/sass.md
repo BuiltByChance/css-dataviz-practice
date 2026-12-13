@@ -2,7 +2,9 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-styles/README.md)　·　[独立练习](../practice/01-styles/README.md#try-f0402)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)
+
+[先猜结果，再一步步核对](walk.md#walk-sass)
 
 **需要时回看**　[CSS 预处理器](css-preprocessors.md)
 

@@ -1,8 +1,16 @@
 # 样式、动效与数据可视化 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 先给一张普通卡片改色，再把三个数放到同一把刻度尺上。对比样式、动画与图表工具分别替你完成了什么。
+
+## 先完成一件小事　让两种徽标用同一条样式规则
+
+[标签、样式、DOM 和点击事件](basics/page.md) → [CSS 预处理器](css-preprocessors.md) → [Sass](sass.md)
+
+看懂选择器和颜色，再用一个参数生成两份样式。检查浏览器实际读到的 CSS。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -29,4 +37,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)

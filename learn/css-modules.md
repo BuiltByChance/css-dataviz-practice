@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/02-scope/README.md)　·　[独立练习](../practice/02-scope/README.md#try-f0405)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[JSX 花括号、组件属性和点击函数](basics/jsx.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[JSX 花括号、组件属性和点击函数](basics/jsx.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)
 
 **需要时回看**　[CSS 模块化](css-scope.md)　·　[React](https://github.com/BuiltByChance/ui-frameworks-practice/blob/main/learn/react.md)　·　[前端模块化](https://github.com/BuiltByChance/frontend-engineering-review/blob/main/learn/modularity.md)
 
