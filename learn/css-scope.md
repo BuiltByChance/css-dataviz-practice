@@ -57,6 +57,25 @@ CSS 模块化讨论的就是如何让独立维护的样式尽量少互相影响�
 
 [CSS 选择器优先级](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
 
+## 换个情况，自己判断
+
+订单页和帮助页都用了 .title。两份普通 CSS 在同一文档中加载，后引入的规则改变了两处标题。先怎样限制影响范围？
+
+- **A**　写成 .help .title 限定范围
+- **B**　把 CSS 文件另存到叫 help 的文件夹
+- **C**　只把 .title 规则再复制一遍放到更后面
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 选择器先要求目标具有指定祖先，就能把这一条规则的候选范围缩小到帮助区。
+
+**如果你选了 B**　普通 CSS 加载进同一个文档后，磁盘目录不会自动限制选择器的作用范围。
+
+**如果你选了 C**　复制不会区分目标，仍可能命中两个区域。
+
+</details>
+
 ---
 
 **继续动手**　[两个组件都叫 label，怎样避免互相覆盖](../practice/02-scope/README.md)　·　[独立完成一道变式](../practice/02-scope/README.md#try-f0404)

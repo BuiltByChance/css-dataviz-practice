@@ -75,6 +75,25 @@ document.documentElement.style.removeProperty('--accent');
 
 [CSS 自定义属性](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties)　·　[Less 编译命令](https://lesscss.org/usage/)
 
+## 换个情况，自己判断
+
+刚在 .scss 文件里改了颜色，浏览器仍加载原来的 style.css，页面没有变。项目没有启动自动构建，先做什么？
+
+- **A**　重新编译并查看实际加载的 CSS
+- **B**　只清除输入框的值
+- **C**　认为改动 .scss 一定会立即改写所有已生成的文件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 浏览器读取的是编译生成的文件。先让上游修改进入生成物，再判断选择器和覆盖关系。
+
+**如果你选了 B**　输入值和生成样式的步骤无关，旧 CSS 仍没有新颜色。
+
+**如果你选了 C**　源文件和构建输出是独立文件，需要编译动作把变化传过去。
+
+</details>
+
 ---
 
 **继续动手**　[用 Sass 和 Less 编译同一枚库存标记](../practice/01-styles/README.md)　·　[独立完成一道变式](../practice/01-styles/README.md#try-f0401)

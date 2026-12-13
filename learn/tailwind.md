@@ -81,6 +81,25 @@ npx tailwindcss -i ./mini-input.css -o ./mini.css
 
 [第 4 版 CLI](https://tailwindcss.com/docs/installation/tailwind-cli)　·　[响应式工具类](https://tailwindcss.com/docs/responsive-design)
 
+## 换个情况，自己判断
+
+Tailwind 构建时只扫描项目源码。源码中把 "bg-"、变量值与 "-500" 拼起来，成品缺少某些背景色。怎样让生成过程更可靠？
+
+- **A**　在源码中列出完整类名
+- **B**　在浏览器控制台多拼接几次字符串
+- **C**　让颜色变量名和组件名相同
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 构建器扫描能识别的候选类名，运行时拼成的字符串未必在构建时出现。也可使用相应版本支持的显式来源配置。
+
+**如果你选了 B**　构建已经结束，运行时拼接不改变已经生成的 CSS 内容。
+
+**如果你选了 C**　变量的名字不会自动变成完整的样式规则。
+
+</details>
+
 ---
 
 **继续动手**　[三种 CSS 框架完成同一张响应式周报](../practice/03-css/README.md)　·　[独立完成一道变式](../practice/03-css/README.md#try-f0409)

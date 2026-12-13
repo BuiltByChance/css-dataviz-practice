@@ -81,6 +81,25 @@ row 用来组织一行可以换行的栅格。它的直接子元素作为列。�
 
 [栅格和列宽](https://getbootstrap.com/docs/5.3/layout/grid/)　·　[断点默认值](https://getbootstrap.com/docs/5.3/layout/breakpoints/)
 
+## 换个情况，自己判断
+
+Bootstrap 默认十二列栅格，同一 row 中两张卡都使用 col-12 col-md-6。没有其他覆盖，达到 md 断点后怎样排？
+
+- **A**　每张占十八份
+- **B**　一行两张，各占六份
+- **C**　始终每张只占六个像素
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 在满足 md 的宽度下，两个六份相加为十二。更窄时每张采用十二份，分两行显示。
+
+**如果你选了 A**　不同宽度下生效的类按规则选用，不能把 12 和 6 相加。
+
+**如果你选了 C**　六表示相对十二份的比例，并非固定的像素长度。
+
+</details>
+
 ---
 
 **继续动手**　[三种 CSS 框架完成同一张响应式周报](../practice/03-css/README.md)　·　[独立完成一道变式](../practice/03-css/README.md#try-f0408)

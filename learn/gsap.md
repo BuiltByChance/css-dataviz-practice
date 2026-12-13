@@ -98,6 +98,25 @@ console.log('总秒数', line.duration());
 
 [单个补间 gsap.to](https://gsap.com/docs/v3/GSAP/gsap.to%28%29/)　·　[时间线倒放](https://gsap.com/docs/v3/GSAP/Timeline/reverse%28%29/)
 
+## 换个情况，自己判断
+
+GSAP 时间线中唯一的第一段从 0 开始，持续 1 秒。第二段的位置写 "-=0.2"，相对于当前时间线末尾，它从何时开始？
+
+- **A**　0.8 秒
+- **B**　1.2 秒
+- **C**　0.2 秒
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 当前末尾是 1 秒。往前移动 0.2 秒，第二段便和第一段最后 0.2 秒重叠。
+
+**如果你选了 B**　那相当于额外延迟 0.2 秒，符号方向反了。
+
+**如果你选了 C**　这里给的是相对末尾的偏移，未把第二段固定在绝对的 0.2 秒位置。
+
+</details>
+
 ---
 
 **继续动手**　[一次数据变更，三种动效实现](../practice/04-motion/README.md)　·　[独立完成一道变式](../practice/04-motion/README.md#try-f0502)

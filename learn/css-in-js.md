@@ -76,6 +76,25 @@ function choose(props) {
 
 [临时属性的用法](https://styled-components.com/docs/api)　·　[模板字符串与标签函数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)
 
+## 换个情况，自己判断
+
+一个 CSS-in-JS 徽标根据传入的 stock 是否为 0 选择背景。外层库存由 1 变为 0，但仍把常量 1 传给徽标。为什么颜色没变？
+
+- **A**　只要页面任意位置出现数字 0，所有徽标都会自己变色
+- **B**　浏览器必须重新安装样式库才能显示另一个颜色
+- **C**　徽标计算背景时，实际收到的库存参数仍然是 1
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 先追到实际传进组件的属性值，只有用新的库存重新求值才能选中缺货颜色。
+
+**如果你选了 A**　函数不会从任意文字猜业务状态，它读取的是程序约定的那一项数据。
+
+**如果你选了 B**　同一套样式函数就可以处理不同输入，关键是这次输入是否改变。
+
+</details>
+
 ---
 
 **继续动手**　[两个组件都叫 label，怎样避免互相覆盖](../practice/02-scope/README.md)　·　[独立完成一道变式](../practice/02-scope/README.md#try-f0406)

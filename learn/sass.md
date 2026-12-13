@@ -91,6 +91,25 @@ $empty: #993717;
 
 [模块 @use](https://sass-lang.com/documentation/at-rules/use/)　·　[父选择器 &](https://sass-lang.com/documentation/style-rules/parent-selector/)　·　[Dart Sass 命令行](https://sass-lang.com/documentation/cli/dart-sass/)
 
+## 换个情况，自己判断
+
+两个徽标都使用 @include tag(...)，参数分别为绿色和红色。把 @mixin tag 里面固定的 padding 从 8px 改成 4px 再编译，结果是什么？
+
+- **A**　所有颜色也会跟着强制改成相同值
+- **B**　两处内边距都变，颜色仍可不同
+- **C**　只有最后一次调用会用新的内边距
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 混入把共享声明分别展开，padding 来自同一个模板，颜色各自由调用处提供。
+
+**如果你选了 A**　共享模板仍然可以接收不同参数，改变固定留白不会消除颜色输入。
+
+**如果你选了 C**　编译处理这份源文件的两个使用点，先出现的调用也会生成新的规则。
+
+</details>
+
 ---
 
 **继续动手**　[用 Sass 和 Less 编译同一枚库存标记](../practice/01-styles/README.md)　·　[独立完成一道变式](../practice/01-styles/README.md#try-f0402)

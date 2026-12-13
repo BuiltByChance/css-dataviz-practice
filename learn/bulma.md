@@ -77,6 +77,25 @@ Bulma 是以 CSS 为主的界面框架。常见写法是先选一个基础类，
 
 [Bulma 的列](https://bulma.io/documentation/columns/basics/)　·　[各断点宽度](https://bulma.io/documentation/start/responsiveness/)　·　[列在不同宽度下的表现](https://bulma.io/documentation/columns/responsiveness/)
 
+## 换个情况，自己判断
+
+Bulma 的导航在手机上显示了菜单图标，点它没有展开内容。已加载样式但没写任何交互。还需补什么？
+
+- **A**　只给按钮换一个更具体的 id
+- **B**　绑定点击，切换展开状态
+- **C**　把同一份 Bulma 样式重复引入两次
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 样式定义了两种外观。程序仍要决定点击后何时切换按钮和菜单的状态。
+
+**如果你选了 A**　标识目标有助于寻找元素，但它自身不会登记事件。
+
+**如果你选了 C**　重复加载相同 CSS 不会增加缺失的点击处理。
+
+</details>
+
 ---
 
 **继续动手**　[三种 CSS 框架完成同一张响应式周报](../practice/03-css/README.md)　·　[独立完成一道变式](../practice/03-css/README.md#try-f0410)

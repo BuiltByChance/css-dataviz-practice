@@ -99,6 +99,25 @@ document.querySelector('#switch').onclick = () => {
 
 [从画布创建图表](https://www.chartjs.org/docs/latest/getting-started/usage.html)　·　[画布旁的替代信息](https://www.chartjs.org/docs/latest/general/accessibility.html)
 
+## 换个情况，自己判断
+
+Chart.js 第一周 labels 是 A、B，data 是 2、9。第二周新顺序为 B、A，对应数值 8、4。只替换 data 再 update 会出什么问题？
+
+- **A**　图上 A 被标为 8，B 被标为 4
+- **B**　update 会自动把旧标签全部删除
+- **C**　图表一定能从数字 8 推断它属于 B
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 在这个按数组位置配对的例子里，旧标签仍按 A、B 排列。要一起更新标签和数值再刷新。
+
+**如果你选了 B**　调用更新会使用现有配置，保留的 labels 不会因为你只写 data 就消失。
+
+**如果你选了 C**　单独的数字没有自带书号，库无法只根据数值还原业务身份。
+
+</details>
+
 ---
 
 **继续动手**　[同一张销量表，分别用 D3、Chart.js 和 ECharts 更新](../practice/05-charts/README.md)　·　[独立完成一道变式](../practice/05-charts/README.md#try-f0507)

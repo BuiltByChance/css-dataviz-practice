@@ -82,6 +82,25 @@ open 变成假时，负责等待的外层和内容一起消失，退出过程就
 
 [React 动画属性](https://motion.dev/docs/react-animation)　·　[减少动态效果](https://motion.dev/docs/react-use-reduced-motion)
 
+## 换个情况，自己判断
+
+用 Motion for React 做详情区淡出。收起时连同 AnimatePresence 本身也一起从父组件移走，为什么常看不到退出过程？
+
+- **A**　协调离场的外层也被父组件一起移走了
+- **B**　只需把 exit 的持续时间设得更长
+- **C**　所有 React 组件都只能做入场动画
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 让 AnimatePresence 保持挂载，在其内部有条件地移除有稳定 key、声明了 exit 的子元素。
+
+**如果你选了 B**　协调离场的组件本身已经被移除，再长的时间也没有地方等它结束。
+
+**如果你选了 C**　只要保留适当的退出管理和元素身份，移除前也可以先完成过渡。
+
+</details>
+
 ---
 
 **继续动手**　[一次数据变更，三种动效实现](../practice/04-motion/README.md)　·　[独立完成一道变式](../practice/04-motion/README.md#try-f0503)

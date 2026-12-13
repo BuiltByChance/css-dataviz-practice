@@ -86,6 +86,25 @@ const stockClass =
 
 [CSS Modules 项目对局部名称的说明](https://github.com/css-modules/css-modules)
 
+## 换个情况，自己判断
+
+CSS Modules 构建后，组件拿到的 styles.label 是 "&#95;label&#95;7a"。元素却写成 className="label"，页面没有对应样式。首先该改哪一行？
+
+- **A**　把 className 改成文字 "styles.label"
+- **B**　每次手抄生成文件中的 "&#95;label&#95;7a"
+- **C**　改用 className={styles.label}
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 通过导入对象得到实际类名，让浏览器中的类和生成的 CSS 选择器对应。
+
+**如果你选了 A**　引号里是固定字符串，不会读 JavaScript 对象属性。
+
+**如果你选了 B**　这次可能碰巧能用，下一次构建生成名可能改变。应使用构建工具提供的映射。
+
+</details>
+
 ---
 
 **继续动手**　[两个组件都叫 label，怎样避免互相覆盖](../practice/02-scope/README.md)　·　[独立完成一道变式](../practice/02-scope/README.md#try-f0405)

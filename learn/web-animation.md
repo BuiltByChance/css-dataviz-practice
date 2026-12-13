@@ -85,6 +85,25 @@ console.log(target.offsetWidth, target.getBoundingClientRect().width);
 
 [用户减少动态效果偏好](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
 
+## 换个情况，自己判断
+
+进度从 20% 线性过渡到 80%，现在刚好用掉总时长的一半。视觉位置应该在哪？
+
+- **A**　40%
+- **B**　50%
+- **C**　80%
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 要跨过 60 个百分点。一半时间走 30 个百分点，再加起点 20 得 50。
+
+**如果你选了 A**　直接把终点除以二，漏掉了开始时已经有的 20%。
+
+**如果你选了 C**　业务目标可以已经确定为 80%，过渡过程的当前视觉值还在中间。
+
+</details>
+
 ---
 
 **继续动手**　[一次数据变更，三种动效实现](../practice/04-motion/README.md)　·　[独立完成一道变式](../practice/04-motion/README.md#try-f0501)

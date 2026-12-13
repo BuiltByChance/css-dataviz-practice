@@ -95,6 +95,25 @@ observer.observe(box);
 
 [容器大小与销毁](https://echarts.apache.org/handbook/en/concepts/chart-size/)　·　[setOption 参数](https://echarts.apache.org/en/api.html#echartsInstance.setOption)
 
+## 换个情况，自己判断
+
+ECharts 在被隐藏、宽高均为零的容器里初始化。数据和配置无误，切换显示后图形尺寸仍不对。先做什么？
+
+- **A**　等有尺寸再初始化或调整大小
+- **B**　在同一块容器里反复创建新实例而不处理尺寸
+- **C**　只把每个销量都乘十
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 图表要有绘图区域，默认初始化依赖容器大小。显示后重新量尺寸才能正确安排坐标和系列。
+
+**如果你选了 B**　若尺寸依旧为零，重复初始化也不会得到正确绘图区。
+
+**如果你选了 C**　数据大小和画布能使用的像素宽高是两个问题。
+
+</details>
+
 ---
 
 **继续动手**　[同一张销量表，分别用 D3、Chart.js 和 ECharts 更新](../practice/05-charts/README.md)　·　[独立完成一道变式](../practice/05-charts/README.md#try-f0508)

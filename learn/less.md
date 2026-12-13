@@ -72,6 +72,25 @@
 
 [Less 编译器的使用](https://lesscss.org/usage/)
 
+## 换个情况，自己判断
+
+Less 片段里有 @gap: 8px、.tag(@c) { … } 和 .sold { .tag(red); }。哪一处把 red 这个值真正传进了模板？
+
+- **A**　@gap: 8px
+- **B**　.tag(red);
+- **C**　.tag(@c) { … }
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 这里在一组声明里调用混入，red 对应定义处的参数 @c。
+
+**如果你选了 A**　这是给变量 gap 指定值，和本次传给颜色参数的 red 是两项数据。
+
+**如果你选了 C**　这里定义如何使用参数，还没有为这次调用提供具体颜色值。
+
+</details>
+
 ---
 
 **继续动手**　[用 Sass 和 Less 编译同一枚库存标记](../practice/01-styles/README.md)　·　[独立完成一道变式](../practice/01-styles/README.md#try-f0403)

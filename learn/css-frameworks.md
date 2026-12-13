@@ -75,6 +75,25 @@ CSS 框架提供一批经过组织的现成样式。有的按「一行、占几�
 
 [CSS 网格基本概念](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)　·　[媒体查询](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using)
 
+## 换个情况，自己判断
+
+把框架示例里的 class 名原样抄进一份空 HTML，但既没引入框架样式，也没定义这些类。为什么卡片没有按示例并排？
+
+- **A**　所有名为 columns 的 class 都是浏览器内置命令
+- **B**　类名只是标识，还缺使用这些标识的布局规则
+- **C**　布局类一定需要一个数据库才能工作
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 要确认框架 CSS 确实加载，再查匹配到的声明以及容器结构。
+
+**如果你选了 A**　class 的内容由作者和工具约定，浏览器不会凭英文意思自动生成布局。
+
+**如果你选了 C**　普通样式和 HTML 结构已经可以产生布局效果，不必有业务服务才能看到。
+
+</details>
+
 ---
 
 **继续动手**　[三种 CSS 框架完成同一张响应式周报](../practice/03-css/README.md)　·　[独立完成一道变式](../practice/03-css/README.md#try-f0407)
